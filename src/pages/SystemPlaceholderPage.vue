@@ -151,7 +151,7 @@
 
     <!-- Kullanıcı & Mağaza Yönetimi (/stores veya /users -> GET /api/admin/stores) -->
     <template v-else-if="route.path === '/users' || route.path === '/stores'">
-      <!-- Üst Aylık Mağaza Abonelik Ücreti & Özet Kartları -->
+      <!-- Özet Kartları -->
       <div class="store-top-grid">
         <div class="stat-card mj-card">
           <span class="stat-title">TOPLAM MAĞAZA BAŞVURUSU</span>
@@ -164,36 +164,6 @@
         <div class="stat-card mj-card">
           <span class="stat-title">ONAYLI & AKTİF ABONELİK</span>
           <div class="stat-number text-positive">{{ activeSubscribedStoreCount }}</div>
-        </div>
-
-        <!-- Aylık Mağaza Ücreti Hızlı Düzenleme Kartı -->
-        <div class="stat-card mj-card store-fee-card">
-          <div class="row items-center justify-between">
-            <span class="stat-title text-primary">AYLIK MAĞAZA ABONELİK ÜCRETİ (SINIRSIZ İLAN)</span>
-            <span class="mj-badge-green">30 Gün Sınırsız</span>
-          </div>
-          <div class="store-fee-inline-row q-mt-sm">
-            <div class="store-fee-input-wrap">
-              <span class="currency-prefix">₺</span>
-              <input
-                v-model.number="monthlyFeeInput"
-                type="number"
-                step="0.01"
-                min="0"
-                class="store-fee-input"
-              />
-            </div>
-            <q-btn
-              unelevated
-              color="primary"
-              no-caps
-              size="sm"
-              icon="save"
-              label="Ücreti Kaydet"
-              :loading="savingFee"
-              @click="saveMonthlyFee"
-            />
-          </div>
         </div>
       </div>
 
@@ -615,8 +585,6 @@ const storeFilterStatus = ref('ALL')
 const storeSubscriptionFilter = ref('ALL')
 const storeSearchQuery = ref('')
 
-const monthlyFeeInput = ref(1499.90)
-const savingFee = ref(false)
 
 const selectedStore = ref(null)
 const approveModalOpen = ref(false)
@@ -697,27 +665,6 @@ async function fetchStores() {
 function changeStoreStatusTab(val) {
   storeFilterStatus.value = val
   fetchStores()
-}
-
-async function saveMonthlyFee() {
-  savingFee.value = true
-  try {
-    const updated = await settingsStore.updateStoreMonthlyFee(monthlyFeeInput.value)
-    monthlyFeeInput.value = updated
-    $q.notify({
-      type: 'positive',
-      icon: 'check_circle',
-      message: `Aylık mağaza abonelik ücreti ₺${Number(updated).toLocaleString('tr-TR', { minimumFractionDigits: 2 })} olarak kaydedildi!`,
-      position: 'top-right'
-    })
-  } catch (err) {
-    $q.notify({
-      type: 'negative',
-      message: err.response?.data?.message || err.message || 'Ücret güncellenemedi.'
-    })
-  } finally {
-    savingFee.value = false
-  }
 }
 
 function openApproveStoreModal(storeItem) {
@@ -829,7 +776,6 @@ async function confirmUpdateSubscription() {
 async function loadEndpointData() {
   if (route.path === '/users' || route.path === '/stores') {
     await settingsStore.fetchSettings()
-    monthlyFeeInput.value = settingsStore.credits.storeMonthlySubscriptionFee
     await fetchStores()
   } else if (route.path === '/reports') {
     try {
@@ -889,7 +835,7 @@ const pageMeta = computed(() => {
     subtitle: 'Genel pazaryeri metrikleri, onay bekleyen ilanlar ve kredi satış özetleri',
     icon: 'analytics',
     description:
-      'MakinaJet pazaryerindeki aktif ilanların kategori dağılımı ve gelir metrikleri bu ekranda raporlanır.'
+      'Makinem Burada pazaryerindeki aktif ilanların kategori dağılımı ve gelir metrikleri bu ekranda raporlanır.'
   }
 })
 </script>
@@ -930,7 +876,7 @@ const pageMeta = computed(() => {
 
 .store-top-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.5fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -938,45 +884,6 @@ const pageMeta = computed(() => {
   .store-top-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-
-.store-fee-card {
-  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
-  border: 1.5px solid #0284c7;
-}
-
-.store-fee-inline-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.store-fee-input-wrap {
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid #0284c7;
-  border-radius: 9px;
-  padding: 0 10px;
-  height: 36px;
-}
-
-.currency-prefix {
-  font-size: 14px;
-  font-weight: 800;
-  color: #0369a1;
-  margin-right: 4px;
-}
-
-.store-fee-input {
-  width: 105px;
-  border: none;
-  outline: none;
-  font-size: 15px;
-  font-weight: 800;
-  color: #0f172a;
-  background: transparent;
 }
 
 .store-filters-bar {

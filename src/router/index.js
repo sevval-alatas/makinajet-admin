@@ -7,8 +7,14 @@ import AllListingsPage from '@/pages/AllListingsPage.vue'
 import SettingsPage from '@/pages/SettingsPage.vue'
 import SystemPlaceholderPage from '@/pages/SystemPlaceholderPage.vue'
 import ChangePasswordPage from '@/pages/ChangePasswordPage.vue'
+import PrivacyPage from '@/pages/PrivacyPage.vue'
 
 const routes = [
+  {
+    path: '/privacy',
+    name: 'privacy',
+    component: PrivacyPage
+  },
   {
     path: '/login',
     name: 'login',

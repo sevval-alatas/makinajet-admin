@@ -102,7 +102,7 @@ function mapApiListingToUi(dto) {
     title: dto.title,
     fullTitle: dto.title,
     sellerName: dto.seller?.fullName || 'Satıcı',
-    sellerFullTitle: dto.seller?.fullName || 'MakinaJet Satıcısı',
+    sellerFullTitle: dto.seller?.fullName || 'Makinem Burada Satıcısı',
     sellerTaxNo: dto.seller?.city ? `Şehir: ${dto.seller.city}` : 'Doğrulanmış Üye',
     sellerPhone: dto.contactPhone || dto.seller?.phone || '-',
     sellerVerified: true,

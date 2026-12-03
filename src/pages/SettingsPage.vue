@@ -115,7 +115,7 @@
                 v-model="settingsStore.banner.whatsappTemplate"
                 type="text"
                 class="mj-input text-grey-8"
-                placeholder="Merhaba MakinaJet, sanayi dikiş makinesi..."
+                placeholder="Merhaba Makinem Burada, sanayi dikiş makinesi..."
               />
             </div>
           </div>
@@ -376,140 +376,6 @@
       </div>
     </section>
 
-    <!-- BÖLÜM 3: TL Cinsinden İlan, Promosyon ve Mağaza Fiyatlandırması -->
-    <section ref="creditsSectionRef" class="settings-card mj-card">
-      <div class="section-header">
-        <div class="section-header-left">
-          <div class="section-icon-box">
-            <q-icon name="payments" size="20px" />
-          </div>
-          <div>
-            <h2 class="section-title">İlan, Kalın Yazı, Öne Çıkar ve Mağaza Fiyatlandırması (TL / TRY)</h2>
-            <p class="section-desc">
-              Standart ilan paylaşımı ücretsizdir (0 TL). Kalın Yazı, 7 Günlük Öne Çıkar ve Mağaza Aylık Abonelik ücretlerini TL cinsinden belirleyin
-            </p>
-          </div>
-        </div>
-
-        <div class="instant-active-tag">
-          <q-icon name="bolt" size="16px" />
-          <span>TL (TRY) Cinsinden Anında Geçerli</span>
-        </div>
-      </div>
-
-      <div class="credits-cards-grid">
-        <!-- Kart 1: Standart İlan Yayınlama (listingPublishPriceTl) -->
-        <div class="credit-box">
-          <div class="credit-box-label">STANDART İLAN PAYLAŞIMI</div>
-          <div class="credit-input-row">
-            <span class="credit-unit-text">₺</span>
-            <input
-              v-model.number="settingsStore.pricing.listingPublishPriceTl"
-              type="number"
-              step="0.01"
-              min="0"
-              class="credit-number-input"
-              style="width: 96px"
-            />
-            <span class="credit-unit-text">TL</span>
-          </div>
-          <p class="credit-box-note">
-            Standart ilan oluşturma ücretsizdir (`0.00 TL`).
-          </p>
-        </div>
-
-        <!-- Kart 2: Kalın Yazı Ücreti (boldTitlePriceTl) -->
-        <div class="credit-box">
-          <div class="credit-box-label">İLAN BAŞLIĞINDA KALIN YAZI</div>
-          <div class="credit-input-row">
-            <span class="credit-unit-text">₺</span>
-            <input
-              v-model.number="settingsStore.pricing.boldTitlePriceTl"
-              type="number"
-              step="0.01"
-              min="0"
-              class="credit-number-input"
-              style="width: 96px"
-            />
-            <span class="credit-unit-text">TL</span>
-          </div>
-          <p class="credit-box-note">
-            İlan başlığını kalın ve dikkat çekici gösterir (`boldTitlePriceTl`).
-          </p>
-        </div>
-
-        <!-- Kart 3: 7 Günlük Öne Çıkar / Vitrin (featuredBoost7DaysPriceTl) -->
-        <div class="credit-box credit-box--highlighted">
-          <div class="credit-box-label credit-box-label--orange">
-            7 GÜNLÜK ÖNE ÇIKAR (VİTRİN)
-          </div>
-          <div class="credit-input-row">
-            <span class="credit-unit-text credit-unit-text--orange">₺</span>
-            <input
-              v-model.number="settingsStore.pricing.featuredBoost7DaysPriceTl"
-              type="number"
-              step="0.01"
-              min="0"
-              class="credit-number-input credit-number-input--orange"
-              style="width: 100px"
-            />
-            <span class="credit-unit-text credit-unit-text--orange">TL / 7 Gün</span>
-          </div>
-          <p class="credit-box-note">
-            Ana sayfa vitrininde ve üst sıralarda öne çıkarılır (`featuredBoost7DaysPriceTl`).
-          </p>
-        </div>
-
-        <!-- Kart 4: Mağaza Aylık Abonelik Ücreti (Sınırsız İlan) -->
-        <div class="credit-box credit-box--store">
-          <div class="row items-center justify-between">
-            <div class="credit-box-label credit-box-label--store">
-              MAĞAZA AYLIK ABONELİK ÜCRETİ (SINIRSIZ İLAN)
-            </div>
-            <span class="mj-badge-green">Kurumsal Mağaza (`UserType = Store`)</span>
-          </div>
-
-          <div class="store-fee-row">
-            <div class="credit-input-row">
-              <span class="credit-unit-text credit-unit-text--store">₺</span>
-              <input
-                v-model.number="settingsStore.pricing.storeMonthlySubscriptionFee"
-                type="number"
-                step="0.01"
-                min="0"
-                class="credit-number-input credit-number-input--store"
-              />
-              <span class="credit-unit-text credit-unit-text--store">TL / Ay (Sınırsız İlan)</span>
-            </div>
-
-            <div class="row items-center q-gutter-x-sm">
-              <button
-                type="button"
-                class="save-store-fee-btn"
-                :disabled="savingStoreFee"
-                @click="handleUpdateStoreFee"
-              >
-                <q-spinner-dots v-if="savingStoreFee" color="white" size="15px" />
-                <template v-else>
-                  <q-icon name="published_with_changes" size="16px" />
-                  <span>Aylık Ücreti Güncelle</span>
-                </template>
-              </button>
-
-              <router-link to="/stores" class="manage-stores-link">
-                <q-icon name="storefront" size="16px" />
-                <span>Mağaza Başvurularını Yönet</span>
-              </router-link>
-            </div>
-          </div>
-
-          <p class="credit-box-note">
-            Vergi numarası veya doğrulama bilgisiyle admin onayı (`Approved`) alan mağaza kullanıcıları, bu aylık abonelik ücretini ödeyerek 30 gün boyunca sınırsız ilan paylaşabilir.
-          </p>
-        </div>
-      </div>
-    </section>
-
     <!-- Kategori Ekle / Düzenle Modalı -->
     <q-dialog v-model="categoryModalOpen">
       <q-card style="width: 540px; max-width: 95vw; border-radius: 16px">
@@ -714,17 +580,14 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, watch, onMounted, nextTick } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
 import CategoryIcon from '@/components/CategoryIcon.vue'
 import { useSettingsStore } from '@/stores/settingsStore'
 
-const route = useRoute()
 const $q = useQuasar()
 const settingsStore = useSettingsStore()
 
-const creditsSectionRef = ref(null)
 const whatsappInputRef = ref(null)
 const draggedIndex = ref(null)
 const selectedParentFilterId = ref(null) // null -> İlk olarak sadece Üst (Ana) Kategoriler listelenir
@@ -870,36 +733,6 @@ function handleSvgFileUpload(event) {
 
 const showBannerImageDialog = ref(false)
 const bannerImageError = ref(false)
-const savingStoreFee = ref(false)
-
-async function handleUpdateStoreFee() {
-  savingStoreFee.value = true
-  try {
-    const updatedFee = await settingsStore.updateStoreMonthlyFee(
-      settingsStore.pricing.storeMonthlySubscriptionFee
-    )
-    $q.notify({
-      type: 'positive',
-      icon: 'storefront',
-      message: `Mağaza aylık abonelik ücreti ₺${Number(updatedFee).toLocaleString('tr-TR', { minimumFractionDigits: 2 })} olarak güncellendi!`,
-      position: 'top-right',
-      timeout: 2500
-    })
-  } catch (err) {
-    $q.notify({
-      type: 'negative',
-      icon: 'error_outline',
-      message:
-        err.response?.data?.message ||
-        err.message ||
-        'Mağaza aylık ücreti güncellenirken bir hata oluştu.',
-      position: 'top-right'
-    })
-  } finally {
-    savingStoreFee.value = false
-  }
-}
-
 watch(
   () => settingsStore.banner.bannerImageUrl,
   () => {
@@ -909,23 +742,8 @@ watch(
 
 onMounted(() => {
   settingsStore.fetchSettings()
-  checkScrollToSection(route.query.section)
 })
 
-watch(
-  () => route.query.section,
-  (sec) => {
-    checkScrollToSection(sec)
-  }
-)
-
-function checkScrollToSection(section) {
-  if (section === 'credits') {
-    nextTick(() => {
-      creditsSectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-  }
-}
 
 function onWhatsappInput(e) {
   const masked = settingsStore.applyWhatsappMask(e.target.value)

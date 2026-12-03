@@ -44,7 +44,7 @@
                 v-model="identifier"
                 type="text"
                 required
-                placeholder="admin@makinajet.com veya telefon no"
+                placeholder="admin@makinemburada.com veya telefon no"
                 class="native-input"
                 autocomplete="username"
               />
@@ -149,6 +149,9 @@
           <span class="stat-label">IP Yetkilendirme:</span>
           <span class="stat-value stat-value--dark">Açık</span>
         </div>
+      </div>
+      <div class="login-privacy-link">
+        <router-link to="/privacy">Gizlilik Politikası</router-link>
       </div>
     </div>
   </div>
@@ -479,6 +482,24 @@ function handleForgotPassword() {
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
+}
+
+.login-privacy-link {
+  padding: 12px 20px 14px;
+  text-align: center;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11.5px;
+
+  a {
+    color: #64748b;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: #ea580c;
+    }
+  }
 }
 
 .stat-label {

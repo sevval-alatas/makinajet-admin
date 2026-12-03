@@ -97,3 +97,42 @@ body {
   font-size: 11px;
   font-weight: 600;
 }
+
+/* Quasar başlıklara çok büyük satır yüksekliği veriyor (h1: 6rem); başlık alt satıra
+   kayınca dev boşluklar oluşuyordu. Tüm başlıklarda makul satır yüksekliği. */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+}
+
+/* ---------- Telefon / mobil uygulama ---------- */
+@media (max-width: 900px) {
+  .page-topbar {
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+  .page-topbar .page-title {
+    font-size: 17px !important;
+  }
+  .topbar-left,
+  .topbar-right {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .topbar-right {
+    width: 100%;
+  }
+  .topbar-right > * {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  /* Sayfa kenar boşlukları */
+  .moderation-page,
+  .settings-page,
+  .all-listings-page,
+  .placeholder-page,
+  .change-password-page {
+    padding: 10px !important;
+  }
+}

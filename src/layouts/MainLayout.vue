@@ -1,7 +1,19 @@
 <template>
   <div class="admin-shell">
+    <!-- Mobil üst bar (telefon / mobil uygulama): menüyü açar -->
+    <header class="mobile-topbar">
+      <button class="mobile-menu-btn" aria-label="Menü" @click="mobileNavOpen = true">
+        <q-icon name="menu" size="26px" />
+      </button>
+      <MakinaJetLogo size="sm" />
+      <span v-if="moderationStore.totalPendingBadgeCount > 0" class="nav-badge mobile-topbar-badge">
+        {{ moderationStore.totalPendingBadgeCount }}
+      </span>
+    </header>
+    <div v-if="mobileNavOpen" class="mobile-backdrop" @click="mobileNavOpen = false"></div>
+
     <!-- Sol Koyu Lacivert Sidebar -->
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" :class="{ 'admin-sidebar--open': mobileNavOpen }">
       <!-- Üst Logo & ADMIN Rozeti -->
       <div class="sidebar-brand">
         <MakinaJetLogo size="sm" />
@@ -79,18 +91,7 @@
         >
           <div class="nav-item-left">
             <q-icon name="tune" size="19px" class="nav-icon" />
-            <span>Kategori, Banner & Fiyatlar</span>
-          </div>
-        </router-link>
-
-        <router-link
-          :to="{ path: '/settings', query: { section: 'credits' } }"
-          class="nav-item nav-item--sub"
-          :class="{ 'nav-item--active': route.path === '/settings' && route.query.section === 'credits' }"
-        >
-          <div class="nav-item-left">
-            <q-icon name="paid" size="19px" class="nav-icon" />
-            <span>Doping & Vitrin Ücretleri (TL)</span>
+            <span>Kategori & Banner</span>
           </div>
         </router-link>
 
@@ -170,7 +171,7 @@
 
     <!-- JWT Rol & Bearer Token (/api/auth/me) Doğrulama Modalı -->
     <q-dialog v-model="showJwtModal">
-      <q-card style="min-width: 500px; border-radius: 14px">
+      <q-card style="width: 500px; max-width: 95vw; border-radius: 14px">
         <q-card-section class="bg-dark text-white row items-center justify-between">
           <div class="row items-center q-gutter-sm">
             <q-icon name="security" color="orange" size="22px" />
@@ -245,6 +246,9 @@ const authStore = useAuthStore()
 const moderationStore = useModerationStore()
 
 const showJwtModal = ref(false)
+// Mobilde menü (drawer) açık mı; sayfa değişince kapanır.
+const mobileNavOpen = ref(false)
+watch(() => route.fullPath, () => { mobileNavOpen.value = false })
 const editableBearerToken = ref('')
 const verifyingToken = ref(false)
 const pendingStoresBadgeCount = ref(0)
@@ -603,5 +607,76 @@ function handleLogout() {
   overflow-x: auto;
   margin: 0;
   max-height: 180px;
+}
+
+/* ---------- Mobil (telefon ve mobil uygulama) ---------- */
+.mobile-topbar,
+.mobile-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: calc(env(safe-area-inset-top) + 8px) 12px 8px;
+    background: linear-gradient(180deg, #132030 0%, #0f1926 100%);
+    color: #f8fafc;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .mobile-menu-btn {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 4px;
+    display: flex;
+    cursor: pointer;
+  }
+
+  .mobile-topbar-badge {
+    margin-left: auto;
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 40;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: 82vw;
+    max-width: 300px;
+    min-width: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+  }
+
+  .admin-sidebar--open {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .admin-main {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 </style>

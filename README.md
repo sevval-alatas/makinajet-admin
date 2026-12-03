@@ -1,6 +1,6 @@
-# MakinaJet Web Yönetim (Admin) Paneli V2.4
+# Makinem Burada Web Yönetim (Admin) Paneli V2.4
 
-Endüstriyel tekstil makineleri pazaryeri **MakinaJet** için geliştirilmiş **Vue 3 + Quasar UI + Pinia + Vue Router** tabanlı Web Yönetim ve Moderasyon Portalı.
+Endüstriyel tekstil makineleri pazaryeri **Makinem Burada** için geliştirilmiş **Vue 3 + Quasar UI + Pinia + Vue Router** tabanlı Web Yönetim ve Moderasyon Portalı.
 
 ## Özellikler (Adım 6 Kapsamı)
 
@@ -19,6 +19,8 @@ Endüstriyel tekstil makineleri pazaryeri **MakinaJet** için geliştirilmiş **
      - **Ana Sayfa Hero Banner & WhatsApp Destek Hattı**: Başlık, 3 tik maddesi, WhatsApp numarası/şablonu ve eşzamanlı **Mobil Canlı Önizleme** kartı.
      - **Kategori Yönetimi ve Sıralama**: Sürükle-bırak (Drag & Drop) ve yukarı/aşağı oklarla sıralama, yeni kategori ekleme, düzenleme, aktif/pasif durum değiştirme ve silme.
      - **İlan ve Vitrin Kredi Maliyetleri (Monetizasyon)**: Standart ilan, 7 günlük Ana Sayfa Vitrin (otomatik TL karşılığı hesaplamalı), Acil Satılık rozeti ve 1 Kredi birim fiyatı yönetimi.
+4. **Giriş Gerektirmeyen Gizlilik Politikası**
+   - `/privacy` adresinde herkese açık gizlilik politikası sayfası.
 
 ## API Bağlantısı
 
